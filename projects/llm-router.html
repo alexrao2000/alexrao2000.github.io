@@ -32,6 +32,9 @@
         <p class="lede">A model router that balances cost and task success on coding workloads.</p>
       </header>
       <section class="section project-article">
+        <h2>Who gets to see the traffic?</h2>
+        <p>OpenRouter reported that 77% of the Gemini 4 Neon tokens it had routed since launch went toward software tasks. Anthony Ronning raised a privacy question about that breakdown. A gateway can label a request as debugging, count its tokens, and discard the prompt afterward. The count can still reveal what people use the model for. <a href="https://x.com/anthonyronning/status/2127799241158377708">Read Ronning’s post and the OpenRouter figures he quoted.</a></p>
+        <p>That’s one reason to run your own router. You can call model providers directly and decide what your gateway records. For example, you might keep the model name, token count, and latency to track costs and performance, while leaving prompt text and task labels out of your logs. Each provider you send a request to still processes it under its own data policy.</p>
         <h2>Measuring the cost of a routing decision</h2>
         <p>The router uses LiteLLM to work with Claude, GPT, GLM, and DeepSeek from a Python application. Routing lets the system choose among models for different requests instead of using the same model for every coding task.</p>
         <p>On SWE-Bench Lite, the measured run cost about 66% less than the Claude Opus 5.5 baseline, with a task success rate within about one percentage point. Together, the two numbers show how much the run saved and how closely it matched the baseline.</p>
